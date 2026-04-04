@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            color: #232426;
+            min-height: 100vh;
+        }
+
+        /* ── App layout ── */
+        .app {
+            display: flex;
+            gap: 32px;
+            padding: 32px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        @media (max-width: 768px) {
+            .app { flex-direction: column; padding: 20px; gap: 24px; }
+        }
+
+        /* ── Controls panel ── */
+        .controls {
+            width: 300px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .controls { width: 100%; }
+        }
+        .controls h1 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .field label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #888;
+        }
+        .field input[type="text"] {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+        }
+        .field input[type="text"]:focus {
+            border-color: #232426;
+        }
+        .field input[type="file"] {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+        }
+        .logo-preview {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .logo-preview img {
+            height: 20px;
+            width: auto;
+            background: #232426;
+            padding: 3px;
+        }
+        .logo-preview span {
+            font-size: 11px;
+            color: #888;
+        }
+        .copy-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 16px;
+            background: #232426;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+        }
+        .copy-btn:hover { background: #3a3a3d; }
+        .copy-btn:active { background: #111; }
+
+        /* ── Preview panel ── */
+        .preview {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .preview-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #888;
+        }
+        .preview-frame {
+            padding: 24px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        /* ══════════════════════════════════════
+           Banner styles (same as banner.html)
+           ══════════════════════════════════════ */
+        .banner, .banner * { line-height: 100%; }
+
+        .banner {
+            --color: #232426;
+            width: 100%;
+            max-width: 669px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 8px 12px 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--color);
+        }
+        .banner .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .banner .notch {
+            position: relative;
+            width: 13px;
+            height: 8px;
+        }
+        .banner .notch::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 13px; height: 1px;
+            background: var(--color);
+        }
+        .banner .notch::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 6px;
+            width: 1px; height: 8px;
+            background: var(--color);
+        }
+        .banner .header { align-items: flex-end; }
+        .banner .logo-container {
+            background: var(--color);
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .banner .logo-container img {
+            display: block;
+            width: clamp(60px, 13vw, 84.34px);
+            height: auto;
+        }
+        .banner .copyright {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--color);
+        }
+        .banner .copyright-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            line-height: normal;
+        }
+        .banner .copyright-divider {
+            width: 1px;
+            height: 9px;
+            background: var(--color);
+            flex-shrink: 0;
+        }
+        .banner .title {
+            font-size: clamp(24px, 7vw, 44px);
+            font-weight: 600;
+            letter-spacing: -0.065em;
+        }
+        .banner .separator {
+            border-bottom: 1px dashed var(--color);
+        }
+        .banner .tagline-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .banner .tagline {
+            font-size: clamp(8px, 1.5vw, 10px);
+            font-weight: 400;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+        .banner .menu-icon {
+            font-size: 20px;
+            font-weight: 400;
+        }
+        .banner .grid-pattern {
+            height: 12px;
+            margin: 0 -12px;
+            background: var(--color);
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='2' height='2' fill='white'/%3E%3Crect x='2' y='2' width='2' height='2' fill='white'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='2' height='2' fill='white'/%3E%3Crect x='2' y='2' width='2' height='2' fill='white'/%3E%3C/svg%3E");
+            -webkit-mask-size: 4px 4px;
+            mask-size: 4px 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Controls -->
+        <div class="controls">
+            <h1>Banner Generator</h1>
+
+            <div class="field">
+                <label for="heading">Heading</label>
+                <input type="text" id="heading" value="Announcement">
+            </div>
+
+            <div class="field">
+                <label for="logo">Logo image</label>
+                <input type="file" id="logo" accept="image/svg+xml,image/png,image/jpeg,image/webp">
+                <div class="logo-preview">
+                    <img id="logo-thumb" src="logo.svg" alt="Current logo">
+                    <span id="logo-name">logo.svg</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="tagline1">Tagline 1</label>
+                <input type="text" id="tagline1" value="Creativity without compromise">
+            </div>
+
+            <div class="field">
+                <label for="tagline2">Tagline 2</label>
+                <input type="text" id="tagline2" value="Storytelling without limits">
+            </div>
+
+            <button class="copy-btn" id="copy-btn">Copy HTML</button>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview">
+            <span class="preview-label">Preview</span>
+            <div class="preview-frame">
+                <div class="banner">
+                    <div class="row">
+                        <div class="notch"></div>
+                        <div class="notch"></div>
+                    </div>
+                    <div class="row header">
+                        <div class="logo-container">
+                            <img id="banner-logo" src="logo.svg" alt="Logo">
+                        </div>
+                        <div class="copyright">
+                            <span class="copyright-cell">&copy;</span>
+                            <span class="copyright-divider"></span>
+                            <span class="copyright-cell">20</span>
+                            <span class="copyright-divider"></span>
+                            <span class="copyright-cell">26</span>
+                        </div>
+                    </div>
+                    <span class="title" id="banner-title">Announcement</span>
+                    <div class="row">
+                        <div class="notch"></div>
+                        <div class="notch"></div>
+                    </div>
+                    <div class="separator"></div>
+                    <div class="row footer">
+                        <div class="tagline-group">
+                            <span class="tagline" id="banner-tagline1">Creativity without compromise</span>
+                            <span class="tagline" id="banner-tagline2">Storytelling without limits</span>
+                        </div>
+                        <span class="menu-icon">&#x2834;</span>
+                    </div>
+                    <div class="grid-pattern"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const headingInput = document.getElementById('heading');
+        const logoInput = document.getElementById('logo');
+        const tagline1Input = document.getElementById('tagline1');
+        const tagline2Input = document.getElementById('tagline2');
+        const copyBtn = document.getElementById('copy-btn');
+
+        const bannerTitle = document.getElementById('banner-title');
+        const bannerLogo = document.getElementById('banner-logo');
+        const bannerTagline1 = document.getElementById('banner-tagline1');
+        const bannerTagline2 = document.getElementById('banner-tagline2');
+        const logoThumb = document.getElementById('logo-thumb');
+        const logoName = document.getElementById('logo-name');
+
+        let logoDataUri = null;
+
+        // Live preview updates
+        headingInput.addEventListener('input', () => {
+            bannerTitle.textContent = headingInput.value;
+        });
+        tagline1Input.addEventListener('input', () => {
+            bannerTagline1.textContent = tagline1Input.value;
+        });
+        tagline2Input.addEventListener('input', () => {
+            bannerTagline2.textContent = tagline2Input.value;
+        });
+
+        // Logo upload
+        logoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                logoDataUri = ev.target.result;
+                bannerLogo.src = logoDataUri;
+                logoThumb.src = logoDataUri;
+                logoName.textContent = file.name;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Convert default logo.svg to data URI for copy
+        async function getDefaultLogoDataUri() {
+            if (logoDataUri) return logoDataUri;
+            const res = await fetch('logo.svg');
+            const text = await res.text();
+            return 'data:image/svg+xml;base64,' + btoa(text);
+        }
+
+        // Copy HTML
+        copyBtn.addEventListener('click', async () => {
+            const imgSrc = await getDefaultLogoDataUri();
+            const heading = headingInput.value;
+            const t1 = tagline1Input.value;
+            const t2 = tagline2Input.value;
+
+            const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .banner, .banner * { line-height: 100%; }
+        .banner {
+            --color: #232426;
+            width: 100%; max-width: 669px;
+            display: flex; flex-direction: column; gap: 9px;
+            padding: 8px 12px 0;
+            font-family: 'Inter', sans-serif; color: var(--color);
+        }
+        .row { display: flex; justify-content: space-between; align-items: center; }
+        .notch { position: relative; width: 13px; height: 8px; }
+        .notch::before { content: ''; position: absolute; top: 0; left: 0; width: 13px; height: 1px; background: var(--color); }
+        .notch::after { content: ''; position: absolute; top: 0; left: 6px; width: 1px; height: 8px; background: var(--color); }
+        .header { align-items: flex-end; }
+        .logo-container { background: var(--color); padding: 4px; display: flex; align-items: center; justify-content: center; }
+        .logo-container img { display: block; width: clamp(60px, 13vw, 84.34px); height: auto; }
+        .copyright { display: flex; align-items: center; border: 1px solid var(--color); }
+        .copyright-cell { display: flex; align-items: center; justify-content: center; padding: 2px; font-size: 11px; font-weight: 400; letter-spacing: 0.11em; text-transform: uppercase; line-height: normal; }
+        .copyright-divider { width: 1px; height: 9px; background: var(--color); flex-shrink: 0; }
+        .title { font-size: clamp(24px, 7vw, 44px); font-weight: 600; letter-spacing: -0.065em; }
+        .separator { border-bottom: 1px dashed var(--color); }
+        .tagline-group { display: flex; flex-direction: column; gap: 2px; }
+        .tagline { font-size: clamp(8px, 1.5vw, 10px); font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; }
+        .menu-icon { font-size: 20px; font-weight: 400; }
+        .grid-pattern {
+            height: 12px; margin: 0 -12px;
+            background: var(--color);
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='2' height='2' fill='white'/%3E%3Crect x='2' y='2' width='2' height='2' fill='white'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='2' height='2' fill='white'/%3E%3Crect x='2' y='2' width='2' height='2' fill='white'/%3E%3C/svg%3E");
+            -webkit-mask-size: 4px 4px; mask-size: 4px 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <div class="row"><div class="notch"></div><div class="notch"></div></div>
+        <div class="row header">
+            <div class="logo-container"><img src="${imgSrc}" alt="Logo"></div>
+            <div class="copyright">
+                <span class="copyright-cell">&copy;</span><span class="copyright-divider"></span>
+                <span class="copyright-cell">20</span><span class="copyright-divider"></span>
+                <span class="copyright-cell">26</span>
+            </div>
+        </div>
+        <span class="title">${heading.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+        <div class="row"><div class="notch"></div><div class="notch"></div></div>
+        <div class="separator"></div>
+        <div class="row footer">
+            <div class="tagline-group">
+                <span class="tagline">${t1.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+                <span class="tagline">${t2.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+            </div>
+            <span class="menu-icon">&#x2834;</span>
+        </div>
+        <div class="grid-pattern"></div>
+    </div>
+</body>
+</html>`;
+
+            try {
+                await navigator.clipboard.writeText(html);
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => { copyBtn.textContent = 'Copy HTML'; }, 1500);
+            } catch {
+                // Fallback
+                const ta = document.createElement('textarea');
+                ta.value = html;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => { copyBtn.textContent = 'Copy HTML'; }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,3 +1,35 @@
+## [2026-04-04 14:15] - STYLE
+
+### Files Modified
+- `index.html`
+
+### Changes Made
+- Added `border: 1px solid #ddd` on `.preview-frame` so the preview region is outlined (matches control input borders).
+
+### Impact
+- Preview area has a visible frame on the light gray page background.
+
+### Testing Notes
+- Resize the window and confirm the border follows the rounded corners.
+
+---
+
+## [2026-04-04 14:00] - STYLE
+
+### Files Modified
+- `index.html`
+
+### Changes Made
+- Removed `background: #424242` from `.preview-frame` so the live preview sits on the same page background as the rest of the app (`#f5f5f5` from `body`).
+
+### Impact
+- Preview panel no longer shows a dark gray chrome around the banner.
+
+### Testing Notes
+- Open `index.html` and confirm the preview area looks correct with padding unchanged.
+
+---
+
 ## [2026-04-04 13:00] - STYLE
 
 ### Files Modified
