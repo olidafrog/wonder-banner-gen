@@ -130,7 +130,7 @@
         .banner, .banner * { line-height: 100%; }
 
         .banner {
-            --color: #232426;
+            --color: var(--color-text-dark, #232426);
             width: 100%;
             max-width: 669px;
             display: flex;
@@ -375,7 +375,7 @@
         body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
         .banner, .banner * { line-height: 100%; }
         .banner {
-            --color: #232426;
+            --color: var(--color-text-dark, #232426);
             width: 100%; max-width: 669px;
             display: flex; flex-direction: column; gap: 9px;
             padding: 8px 12px 0;
